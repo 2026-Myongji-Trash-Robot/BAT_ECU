@@ -6,7 +6,8 @@ Measures pack voltage, current, power, energy and temperature, distributes 36 V 
 ---
 
 <p align="center">
-  <img src="_Images/BAT_PCB_Top.png" width="400">
+  <img src="_Images/BAT_Board.jpg" width="460">
+  <img src="_Images/BAT_PCB_Top.png" width="260">
 </p>
 
 ---
@@ -103,6 +104,25 @@ Full BOM: [HW/BAT_ECU_PCB_V1/BAT_ECU_BOM.csv](HW/BAT_ECU_PCB_V1/BAT_ECU_BOM.csv)
    │                 │
    │                 └─► LM1117 LDO ──► 3.3 V (MCU, CAN, INA228)
 ```
+
+### Buck Converter (TPS54360, 36 V → 12 V)
+
+<p align="center">
+  <img src="_Images/BAT_Buck_PSpice.png" width="620">
+</p>
+
+Verified with the TI TPS54360 PSpice transient model before layout.
+
+| Parameter | Value |
+|-----------|-------|
+| Input | 36 V (10S Li-ion) |
+| Output | 12 V (R3 = 118 kΩ, R4 = 8.45 kΩ, V_FB = 0.8 V) |
+| Switching Frequency | ≈ 540 kHz (R_T = 178 kΩ) |
+| Inductor | 33 µH |
+| Output Capacitor | 22 µF × 2 + 100 nF |
+| Input Capacitor | 1200 µF + 10 µF × 2 + 100 nF |
+| Compensation | R = 12 kΩ, C = 22 nF, C_HF = 47 pF |
+| Simulation Load | 20 Ω (0.6 A) |
 
 ### Current Sensing (INA228)
 
