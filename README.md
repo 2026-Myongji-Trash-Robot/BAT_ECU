@@ -108,21 +108,37 @@ Full BOM: [HW/BAT_ECU_PCB_V1/BAT_ECU_BOM.csv](HW/BAT_ECU_PCB_V1/BAT_ECU_BOM.csv)
 ### Buck Converter (TPS54360, 36 V → 12 V)
 
 <p align="center">
-  <img src="_Images/BAT_Buck_PSpice.png" width="620">
+  <img src="_Images/BAT_Buck_SCH.jpg" width="720">
 </p>
-
-Verified with the TI TPS54360 PSpice transient model before layout.
 
 | Parameter | Value |
 |-----------|-------|
 | Input | 36 V (10S Li-ion) |
-| Output | 12 V (R3 = 118 kΩ, R4 = 8.45 kΩ, V_FB = 0.8 V) |
-| Switching Frequency | ≈ 540 kHz (R_T = 178 kΩ) |
+| Output | 12 V (R5 = 118 kΩ, R6 = 8.45 kΩ, V_FB = 0.8 V) |
+| Switching Frequency | ≈ 544 kHz (R_T = 178 kΩ) |
 | Inductor | 33 µH |
 | Output Capacitor | 22 µF × 2 + 100 nF |
 | Input Capacitor | 1200 µF + 10 µF × 2 + 100 nF |
 | Compensation | R = 12 kΩ, C = 22 nF, C_HF = 47 pF |
-| Simulation Load | 20 Ω (0.6 A) |
+| Catch Diode | B560C-13-F (60 V / 5 A) |
+
+#### PSpice Simulation
+
+Verified with the TI TPS54360 PSpice transient model before layout (load: 20 Ω, 0.6 A).
+
+<p align="center">
+  <img src="_Images/BAT_Buck_PSpice.png" width="620">
+</p>
+
+| Startup (0 ~ 10 ms) | Steady State (4.0 ~ 4.1 ms) |
+|:---:|:---:|
+| <img src="_Images/BAT_Buck_Sim_Startup.jpg" width="400"> | <img src="_Images/BAT_Buck_Sim_Steady.jpg" width="400"> |
+
+| Result | Value |
+|--------|-------|
+| Output Voltage | ≈ 12 V |
+| Load Current | ≈ 0.6 A (ripple < 10 mA) |
+| Soft-start | Reaches steady state in ≈ 2.7 ms, no overshoot |
 
 ### Current Sensing (INA228)
 
@@ -205,6 +221,14 @@ Detailed bits are internal (debug). On CAN, any fault is reported as `is_error =
 | | | B[5] | SOC: int8, LSB = 1 % |
 | | | B[6] | Error flag (0 = OK, 1 = Error) |
 | | | B[7] | Sequence counter (uint8, rollover) |
+
+### CAN Bus Measurement
+
+Battery status frames (0x310, 500 kbps) captured on the bus with an oscilloscope.
+
+<p align="center">
+  <img src="_Images/BAT_CAN_Scope.jpg" width="500">
+</p>
 
 ### Live Test
 
